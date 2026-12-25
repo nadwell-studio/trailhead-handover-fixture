@@ -6,5 +6,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "node src/build.js"
+  },
+  "dependencies": {
+    "he": "1.2.0"
   }
 }
