@@ -1,0 +1,11 @@
+{
+  "project": "REPLACE-WITH-THE-PORTAL-PROJECT-ID",
+  "build_command": "npm ci --ignore-scripts && npm run build",
+  "paths": {
+    "build": ["dist"],
+    "source": ["README.md", "src", "package.json", "package-lock.json"],
+    "training_docs": ["docs/training"],
+    "admin_docs": ["docs/admin"],
+    "checklist": ["HANDOVER-CHECKLIST.md"]
+  }
+}
