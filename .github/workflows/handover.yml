@@ -1,0 +1,23 @@
+# Packages this test application and hands it over on the test portal. It starts when a `final-` tag is pushed, or by hand
+# from the Actions page. A run that is not on a tag stops before it hands anything over. A push to a branch or a pull
+# request starts nothing.
+name: handover
+
+on:
+  push:
+    tags: ['final-*']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  handover:
+    permissions:
+      contents: read
+      id-token: write # the run proves to the portal which repository and tag it is
+    uses: nadwell-studio/nadwell-ai/.github/workflows/handover.yml@main
+    with:
+      portal: https://portal-test.nadwell.ai
+    secrets:
+      access-client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      access-client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
